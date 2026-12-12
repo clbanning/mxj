@@ -227,8 +227,8 @@ func (mvs Maps) JsonFile(file string, safeEncoding ...bool) error {
 		return err
 	}
 	defer fh.Close()
-	fh.WriteString(s)
-	return nil
+	_, err = fh.WriteString(s)
+	return err
 }
 
 // JsonFileIndent - write Maps to named file as pretty JSON
@@ -248,8 +248,8 @@ func (mvs Maps) JsonFileIndent(file, prefix, indent string, safeEncoding ...bool
 		return err
 	}
 	defer fh.Close()
-	fh.WriteString(s)
-	return nil
+	_, err = fh.WriteString(s)
+	return err
 }
 
 // XmlFile - write Maps to named file as XML
@@ -265,8 +265,8 @@ func (mvs Maps) XmlFile(file string) error {
 		return err
 	}
 	defer fh.Close()
-	fh.WriteString(s)
-	return nil
+	_, err = fh.WriteString(s)
+	return err
 }
 
 // XmlFileIndent - write Maps to named file as pretty XML
@@ -282,6 +282,6 @@ func (mvs Maps) XmlFileIndent(file, prefix, indent string) error {
 		return err
 	}
 	defer fh.Close()
-	fh.WriteString(s)
-	return nil
+	_, err = fh.WriteString(s)
+	return err
 }
