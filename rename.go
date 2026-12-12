@@ -6,7 +6,7 @@ import (
 )
 
 // RenameKey renames a key in a Map.
-// It works only for nested maps. 
+// It works only for nested maps.
 // It doesn't work for cases when the key is in a list.
 func (mv Map) RenameKey(path string, newName string) error {
 	var v bool
@@ -16,12 +16,6 @@ func (mv Map) RenameKey(path string, newName string) error {
 	} else if err != nil {
 		return err
 	}
-	if v, err = mv.Exists(parentPath(path) + "." + newName); err == nil && v {
-		return errors.New("RenameKey: key already exists: " + newName)
-	} else if err != nil {
-		return err
-	}
-
 	m := map[string]interface{}(mv)
 	return renameKey(m, path, newName)
 }
@@ -30,6 +24,10 @@ func renameKey(m interface{}, path string, newName string) error {
 	val, err := prevValueByPath(m, path)
 	if err != nil {
 		return err
+	}
+
+	if _, exists := val[newName]; exists {
+		return errors.New("RenameKey: key already exists: " + newName)
 	}
 
 	oldName := lastKey(path)

@@ -40,3 +40,23 @@ func TestRenameKey(t *testing.T) {
 		t.Fatal("should raise an error if the newName already exists")
 	}
 }
+
+func TestRenameKeyRejectsExistingTopLevelKeys(t *testing.T) {
+	for _, test := range []struct {
+		name  string
+		value interface{}
+	}{{"target", "original"}, {"empty", nil}, {"literal.dot", "original"}} {
+		t.Run(test.name, func(t *testing.T) {
+			m := Map{"source": "keep", test.name: test.value}
+			if err := m.RenameKey("source", test.name); err == nil {
+				t.Errorf("RenameKey accepted existing destination %q", test.name)
+			}
+			if got := m["source"]; got != "keep" {
+				t.Errorf("source changed to %v", got)
+			}
+			if got, exists := m[test.name]; !exists || got != test.value {
+				t.Errorf("destination = %v, present = %v; want %v, present", got, exists, test.value)
+			}
+		})
+	}
+}
